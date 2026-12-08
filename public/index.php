@@ -124,16 +124,16 @@ $outArea = $outLine . ' L 705 202 L 55 202 Z';
   <a class="brand" href="index.php"><img class="brand-symbol" src="assets/ruangarus-mark.svg" alt="Logo RuangArus"><span><b>RuangArus</b><small>PERSONAL FINANCE</small></span></a>
   <p class="nav-caption">MENU UTAMA</p>
   <nav>
-    <a class="<?= $page==='dashboard'?'active':'' ?>" href="index.php"><span>⌂</span>Dashboard</a>
-    <a class="<?= $page==='transactions'?'active':'' ?>" href="index.php?page=transactions"><span>⇄</span>Transaksi</a>
-    <a class="<?= $page==='installments'?'active':'' ?>" href="index.php?page=installments"><span>▦</span>Cicilan</a>
-    <a class="<?= $page==='savings'?'active':'' ?>" href="index.php?page=savings"><span>◎</span>Tabungan</a>
-    <a class="<?= $page==='journal'?'active':'' ?>" href="index.php?page=journal"><span>▤</span>Jurnal harian</a>
-    <a class="mobile-only <?= $page==='settings'?'active':'' ?>" href="index.php?page=settings"><span>⚙</span>Pengaturan</a>
+    <a class="<?= $page==='dashboard'?'active':'' ?>" href="index.php"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></span>Dashboard</a>
+    <a class="<?= $page==='transactions'?'active':'' ?>" href="index.php?page=transactions"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h15"/><path d="m16 4 3 3-3 3"/><path d="M20 17H5"/><path d="m8 14-3 3 3 3"/></svg></span>Transaksi</a>
+    <a class="<?= $page==='installments'?'active':'' ?>" href="index.php?page=installments"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="M8 14h3M8 17h7"/></svg></span>Cicilan</a>
+    <a class="<?= $page==='savings'?'active':'' ?>" href="index.php?page=savings"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M5 8a8 8 0 1 0 14 0"/><path d="M8.5 12h.01M15.5 12h.01"/><path d="M9 16c1.7 1 4.3 1 6 0"/></svg></span>Tabungan</a>
+    <a class="<?= $page==='journal'?'active':'' ?>" href="index.php?page=journal"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v18H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 5h15M9 8h7M9 12h7M9 16h5"/></svg></span>Jurnal harian</a>
+    <a class="mobile-only <?= $page==='settings'?'active':'' ?>" href="index.php?page=settings"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="var(--paper)"/><circle cx="15" cy="12" r="2" fill="var(--paper)"/><circle cx="8" cy="18" r="2" fill="var(--paper)"/></svg></span>Pengaturan</a>
   </nav>
   <div class="side-bottom">
     <p class="nav-caption">AKUN</p>
-    <a class="<?= $page==='settings'?'active':'' ?>" href="index.php?page=settings"><span>⚙</span>Pengaturan</a>
+    <a class="<?= $page==='settings'?'active':'' ?>" href="index.php?page=settings"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="var(--paper)"/><circle cx="15" cy="12" r="2" fill="var(--paper)"/><circle cx="8" cy="18" r="2" fill="var(--paper)"/></svg></span>Pengaturan</a>
     <div class="private-note"><i></i><span>Ruang pribadi<small>Data keuanganmu</small></span></div>
     <a class="logout" href="logout.php">Keluar akun ↗</a>
   </div>
@@ -141,7 +141,10 @@ $outArea = $outLine . ' L 705 202 L 55 202 Z';
 <main class="main">
   <header class="topbar">
     <div><p class="eyebrow">RUANG KEUANGAN PRIBADI</p><h1><?=e($pageTitles[$page])?></h1></div>
-    <div class="user-chip"><span class="avatar"><?=e(mb_strtoupper(mb_substr($user['name'],0,1)))?></span><span><b><?=e($user['name'])?></b><small><?=date_id($today)?></small></span></div>
+    <div class="user-chip"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Aktifkan mode gelap" title="Aktifkan mode gelap">
+<svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>
+<svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+</button><span class="avatar"><?=e(mb_strtoupper(mb_substr($user['name'],0,1)))?></span><span><b><?=e($user['name'])?></b><small><?=date_id($today)?></small></span></div>
   </header>
   <?php if ($success): ?><div class="notice success"><?=e($success)?></div><?php endif; ?>
   <?php if ($error): ?><div class="notice error"><?=e($error)?></div><?php endif; ?>
