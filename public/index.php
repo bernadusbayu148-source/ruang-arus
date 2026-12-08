@@ -79,20 +79,49 @@ $totals = $totals ?? ['income'=>0,'expense'=>0,'saving'=>0];
 $monthStats = $monthStats ?? ['income'=>0,'expense'=>0,'saving'=>0];
 $balance = $balance ?? 0;
 $pageTitles = ['dashboard'=>'Dashboard','transactions'=>'Transaksi','installments'=>'Cicilan bulanan','savings'=>'Rencana tabungan','journal'=>'Jurnal harian','settings'=>'Pengaturan'];
-$maxBar = 1;
-foreach ($monthly as $m) $maxBar = max($maxBar,(float)$m['income'],(float)$m['expense']+(float)$m['saving']);
+$chartMonths = [];
+$chartMax = 1.0;
+$byMonth = [];
+foreach ($monthly as $row) $byMonth[$row['month']] = $row;
+for ($i = 5; $i >= 0; $i--) {
+    $key = date('Y-m', strtotime("first day of -$i month"));
+    $row = $byMonth[$key] ?? ['income' => 0, 'expense' => 0, 'saving' => 0];
+    $chartMonths[] = [
+        'label' => date('M', strtotime($key . '-01')),
+        'income' => (float)$row['income'],
+        'out' => (float)$row['expense'] + (float)$row['saving'],
+    ];
+    $chartMax = max($chartMax, (float)$row['income'], (float)$row['expense'] + (float)$row['saving']);
+}
+$incomeCoordinates = [];
+$outCoordinates = [];
+$incomeDots = [];
+$outDots = [];
+foreach ($chartMonths as $index => $row) {
+    $x = 55 + ($index * 130);
+    $incomeY = 202 - (($row['income'] / $chartMax) * 154);
+    $outY = 202 - (($row['out'] / $chartMax) * 154);
+    $incomeCoordinates[] = number_format($x, 1, '.', '') . ' ' . number_format($incomeY, 1, '.', '');
+    $outCoordinates[] = number_format($x, 1, '.', '') . ' ' . number_format($outY, 1, '.', '');
+    $incomeDots[] = '<circle class="income-point" cx="' . $x . '" cy="' . number_format($incomeY, 1, '.', '') . '" r="5"><title>Pemasukan: ' . e(rupiah($row['income'])) . '</title></circle>';
+    $outDots[] = '<circle class="out-point" cx="' . $x . '" cy="' . number_format($outY, 1, '.', '') . '" r="5"><title>Pengeluaran + tabungan: ' . e(rupiah($row['out'])) . '</title></circle>';
+}
+$incomeLine = 'M ' . implode(' L ', $incomeCoordinates);
+$outLine = 'M ' . implode(' L ', $outCoordinates);
+$incomeArea = $incomeLine . ' L 705 202 L 55 202 Z';
+$outArea = $outLine . ' L 705 202 L 55 202 Z';
 ?><!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f4ef">
-<title><?=e($pageTitles[$page])?> · RuangArus</title>
+<meta name="theme-color" content="#f9f6ef">
+<title><?=e($pageTitles[$page])?> · RuangArus</title><link rel="icon" href="assets/ruangarus-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
-  <a class="brand" href="index.php"><span class="brand-mark">R<span>A</span></span><span><b>RuangArus</b><small>PERSONAL FINANCE</small></span></a>
+  <a class="brand" href="index.php"><img class="brand-symbol" src="assets/ruangarus-mark.svg" alt="Logo RuangArus"><span><b>RuangArus</b><small>PERSONAL FINANCE</small></span></a>
   <p class="nav-caption">MENU UTAMA</p>
   <nav>
     <a class="<?= $page==='dashboard'?'active':'' ?>" href="index.php"><span>⌂</span>Dashboard</a>
@@ -127,10 +156,21 @@ foreach ($monthly as $m) $maxBar = max($maxBar,(float)$m['income'],(float)$m['ex
     <section class="grid two">
       <article class="panel"><div class="panel-head"><div><h3>Arus kas</h3><p>Pemasukan dan alokasi keluar · 6 bulan terakhir</p></div><span class="tag">6 BULAN</span></div>
         <div class="legend"><span><i class="dot green-bg"></i>Pemasukan</span><span><i class="dot red-bg"></i>Pengeluaran + tabungan</span></div>
-        <div class="bars">
-        <?php $byMonth=[]; foreach($monthly as $m) $byMonth[$m['month']]=$m; for($i=5;$i>=0;$i--): $key=date('Y-m',strtotime("first day of -$i month")); $m=$byMonth[$key]??['income'=>0,'expense'=>0,'saving'=>0]; $inc=(float)$m['income']; $out=(float)$m['expense']+(float)$m['saving']; ?>
-          <div class="bar-group"><div class="bar-pair"><i class="bar-income" style="height:<?=max(2,($inc/$maxBar)*100)?>%" title="<?=e(rupiah($inc))?>"></i><i class="bar-out" style="height:<?=max(2,($out/$maxBar)*100)?>%" title="<?=e(rupiah($out))?>"></i></div><small><?=e(date('M',strtotime($key.'-01')))?></small></div>
-        <?php endfor; ?>
+        <div class="chart-wrap">
+        <svg class="cashflow-chart" viewBox="0 0 760 232" role="img" aria-label="Grafik garis pemasukan dan alokasi keluar enam bulan terakhir">
+          <defs>
+            <linearGradient id="incomeFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#5c43ed" stop-opacity=".22"/><stop offset="100%" stop-color="#5c43ed" stop-opacity="0"/></linearGradient>
+            <linearGradient id="outFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#ff776c" stop-opacity=".19"/><stop offset="100%" stop-color="#ff776c" stop-opacity="0"/></linearGradient>
+          </defs>
+          <path class="gridline" d="M45 42H730 M45 88H730 M45 134H730 M45 180H730"/>
+          <path class="income-area" d="<?=e($incomeArea)?>"/>
+          <path class="out-area" d="<?=e($outArea)?>"/>
+          <path class="income-line" d="<?=e($incomeLine)?>"/>
+          <path class="out-line" d="<?=e($outLine)?>"/>
+          <?=implode('', $incomeDots)?>
+          <?=implode('', $outDots)?>
+        </svg>
+        <div class="chart-months"><?php foreach ($chartMonths as $row): ?><span><?=e($row['label'])?></span><?php endforeach; ?></div>
         </div>
         <div class="panel-foot"><span>Saldo berjalan</span><b><?=rupiah($balance)?></b></div>
       </article>
