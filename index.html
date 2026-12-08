@@ -2,14 +2,14 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f4ef"><meta name="description" content="Preview dashboard RuangArus — Personal Finance Tracker. Data contoh, bukan catatan keuangan asli.">
-<title>RuangArus — Preview Dashboard</title>
+<meta name="theme-color" content="#f9f6ef"><meta name="description" content="Preview dashboard RuangArus — Personal Finance Tracker. Data contoh, bukan catatan keuangan asli.">
+<title>RuangArus — Atur Aliran, Jaga Arah</title><link rel="icon" href="assets/ruangarus-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/app.css?v=4">
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
-<a class="brand" href="#" onclick="showPage('dashboard');return false"><span class="mark">R<span>A</span></span><span><b>RuangArus</b><small>PERSONAL FINANCE</small></span></a>
+<a class="brand" href="#" onclick="showPage('dashboard');return false"><img class="brand-symbol" src="assets/ruangarus-mark.svg" alt="Logo RuangArus"><span><b>RuangArus</b><small>PERSONAL FINANCE</small></span></a>
 <p class="caption">MENU UTAMA</p>
 <nav class="nav">
 <button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span>⌂</span>Dashboard</button>
@@ -33,14 +33,23 @@
 <div class="grid">
 <article class="panel"><div class="panelhead"><div><h3>Arus kas</h3><p>Pemasukan dan alokasi keluar · 6 bulan terakhir</p></div><span class="tag">6 BULAN</span></div>
 <div class="legend"><span><i class="dot" style="background:#5b9d79"></i>Pemasukan</span><span><i class="dot" style="background:#d88a7e"></i>Pengeluaran + tabungan</span></div>
-<div class="bars">
-<div class="bar"><div class="pair"><i class="income" style="height:55%"></i><i class="out" style="height:40%"></i></div><small>Jul</small></div>
-<div class="bar"><div class="pair"><i class="income" style="height:65%"></i><i class="out" style="height:48%"></i></div><small>Agu</small></div>
-<div class="bar"><div class="pair"><i class="income" style="height:63%"></i><i class="out" style="height:42%"></i></div><small>Sep</small></div>
-<div class="bar"><div class="pair"><i class="income" style="height:70%"></i><i class="out" style="height:50%"></i></div><small>Okt</small></div>
-<div class="bar"><div class="pair"><i class="income" style="height:58%"></i><i class="out" style="height:43%"></i></div><small>Nov</small></div>
-<div class="bar"><div class="pair"><i class="income" style="height:84%"></i><i class="out" style="height:53%"></i></div><small>Des</small></div>
-</div><div class="foot"><span>Saldo berjalan</span><b>Rp8.450.000</b></div></article>
+<div class="chart-wrap">
+<svg class="cashflow-chart" viewBox="0 0 760 232" role="img" aria-label="Grafik garis pemasukan dan pengeluaran enam bulan terakhir">
+<defs>
+ <linearGradient id="incomeFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#5c43ed" stop-opacity=".22"/><stop offset="100%" stop-color="#5c43ed" stop-opacity="0"/></linearGradient>
+ <linearGradient id="outFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#ff776c" stop-opacity=".19"/><stop offset="100%" stop-color="#ff776c" stop-opacity="0"/></linearGradient>
+</defs>
+<path class="gridline" d="M45 42H730 M45 88H730 M45 134H730 M45 180H730"/>
+<path class="income-area" d="M50 153 C90 146 120 137 180 132 S270 142 310 122 S390 91 440 107 S545 121 570 96 S655 63 710 55 L710 202 L50 202Z"/>
+<path class="out-area" d="M50 181 C110 173 133 177 180 165 S260 159 310 161 S390 140 440 151 S520 168 570 153 S665 132 710 137 L710 202 L50 202Z"/>
+<path class="income-line" d="M50 153 C90 146 120 137 180 132 S270 142 310 122 S390 91 440 107 S545 121 570 96 S655 63 710 55"/>
+<path class="out-line" d="M50 181 C110 173 133 177 180 165 S260 159 310 161 S390 140 440 151 S520 168 570 153 S665 132 710 137"/>
+<g><circle class="income-point" cx="50" cy="153" r="5"/><circle class="income-point" cx="180" cy="132" r="5"/><circle class="income-point" cx="310" cy="122" r="5"/><circle class="income-point" cx="440" cy="107" r="5"/><circle class="income-point" cx="570" cy="96" r="5"/><circle class="income-point" cx="710" cy="55" r="5"/></g>
+<g><circle class="out-point" cx="50" cy="181" r="5"/><circle class="out-point" cx="180" cy="165" r="5"/><circle class="out-point" cx="310" cy="161" r="5"/><circle class="out-point" cx="440" cy="151" r="5"/><circle class="out-point" cx="570" cy="153" r="5"/><circle class="out-point" cx="710" cy="137" r="5"/></g>
+</svg>
+<div class="chart-months"><span>Jul</span><span>Agu</span><span>Sep</span><span>Okt</span><span>Nov</span><span>Des</span></div>
+</div>
+<div class="foot"><span>Saldo berjalan</span><b>Rp8.450.000</b></div></article>
 <article class="panel"><div class="panelhead"><div><h3>Ringkasan bulan ini</h3><p>Ke mana uangmu dialokasikan</p></div></div><div class="net"><span>Sisa arus kas bulan ini</span><b class="green">Rp3.450.000</b></div>
 <div class="category"><span>01</span><b>Kebutuhan harian</b><strong>Rp1.250.000</strong></div><div class="category"><span>02</span><b>Cicilan</b><strong>Rp1.000.000</strong></div><div class="category"><span>03</span><b>Transportasi</b><strong>Rp550.000</strong></div><div class="category"><span>04</span><b>Hiburan</b><strong>Rp450.000</strong></div>
 </article></div>
