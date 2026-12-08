@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-labelledby="title desc">
+<title id="title">RuangArus</title><desc id="desc">Simbol aliran keuangan yang membentuk gerak melingkar.</desc>
+<rect x="3" y="3" width="66" height="66" rx="21" fill="#5C43ED" stroke="#171725" stroke-width="3.5"/>
+<path d="M17 23 C24 13 39 12 47 21 C55 31 47 39 34 42 C22 45 17 51 25 56 C34 62 48 55 54 45" fill="none" stroke="#D9F66E" stroke-width="7.2" stroke-linecap="round"/>
+<path d="M19 48 C21 40 29 36 39 33" fill="none" stroke="#F9F6EF" stroke-width="3.6" stroke-linecap="round"/>
+<circle cx="51.5" cy="17" r="5.5" fill="#FF776C" stroke="#171725" stroke-width="2.5"/>
+</svg>
