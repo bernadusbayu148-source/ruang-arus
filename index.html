@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f3ebdd"><meta name="description" content="Preview dashboard RuangArus — Personal Finance Tracker. Data contoh, bukan catatan keuangan asli.">
 <title>RuangArus — Atur Aliran, Jaga Arah</title><link rel="icon" href="assets/ruangarus-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=6">
+<link rel="stylesheet" href="assets/app.css?v=7">
 </head>
 <body>
 <div class="app">
@@ -12,17 +12,20 @@
 <a class="brand" href="#" onclick="showPage('dashboard');return false"><img class="brand-symbol" src="assets/ruangarus-mark.svg" alt="Logo RuangArus"><span><b>RuangArus</b><small>PERSONAL FINANCE</small></span></a>
 <p class="caption">MENU UTAMA</p>
 <nav class="nav">
-<button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span>⌂</span>Dashboard</button>
-<button data-page="transactions" onclick="showPage('transactions')"><span>⇄</span>Transaksi</button>
-<button data-page="installments" onclick="showPage('installments')"><span>▦</span>Cicilan</button>
-<button data-page="savings" onclick="showPage('savings')"><span>◎</span>Tabungan</button>
-<button data-page="journal" onclick="showPage('journal')"><span>▤</span>Jurnal harian</button>
-<button class="mobile-only" data-page="settings" onclick="showPage('settings')"><span>⚙</span>Pengaturan</button>
+<button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></span>Dashboard</button>
+<button data-page="transactions" onclick="showPage('transactions')"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h15"/><path d="m16 4 3 3-3 3"/><path d="M20 17H5"/><path d="m8 14-3 3 3 3"/></svg></span>Transaksi</button>
+<button data-page="installments" onclick="showPage('installments')"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="M8 14h3M8 17h7"/></svg></span>Cicilan</button>
+<button data-page="savings" onclick="showPage('savings')"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M5 8a8 8 0 1 0 14 0"/><path d="M8.5 12h.01M15.5 12h.01"/><path d="M9 16c1.7 1 4.3 1 6 0"/></svg></span>Tabungan</button>
+<button data-page="journal" onclick="showPage('journal')"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v18H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 5h15M9 8h7M9 12h7M9 16h5"/></svg></span>Jurnal harian</button>
+<button class="mobile-only" data-page="settings" onclick="showPage('settings')"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="var(--paper)"/><circle cx="15" cy="12" r="2" fill="var(--paper)"/><circle cx="8" cy="18" r="2" fill="var(--paper)"/></svg></span>Pengaturan</button>
 </nav>
-<div class="bottom"><p class="caption">AKUN</p><button onclick="showPage('settings')"><span>⚙</span>Pengaturan</button><div class="private"><i></i><span>Ruang pribadi<small>Pratinjau tampilan</small></span></div></div>
+<div class="bottom"><p class="caption">AKUN</p><button onclick="showPage('settings')"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="var(--paper)"/><circle cx="15" cy="12" r="2" fill="var(--paper)"/><circle cx="8" cy="18" r="2" fill="var(--paper)"/></svg></span>Pengaturan</button><div class="private"><i></i><span>Ruang pribadi<small>Pratinjau tampilan</small></span></div></div>
 </aside>
 <main class="main">
-<header class="top"><div><p class="eyebrow">RUANG KEUANGAN PRIBADI</p><h1 id="page-title">Dashboard</h1></div><div class="user"><span class="avatar">B</span><span><b>Bayu (contoh)</b><small>8 Desember 2026</small></span></div></header>
+<header class="top"><div><p class="eyebrow">RUANG KEUANGAN PRIBADI</p><h1 id="page-title">Dashboard</h1></div><div class="user"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Aktifkan mode gelap" title="Aktifkan mode gelap">
+<svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>
+<svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+</button><span class="avatar">B</span><span><b>Bayu (contoh)</b><small>8 Desember 2026</small></span></div></header>
 <section id="dashboard" class="subpage show">
 <div class="welcome"><div><h2>Halo, Bayu 👋</h2><p>Ini gambaran perjalanan keuanganmu bulan ini.</p></div><button class="btn primary" onclick="showPage('transactions')">＋ Catat transaksi</button></div>
 <div class="stats">
@@ -76,5 +79,5 @@
 <section id="settings" class="subpage"><div class="subintro"><h2>Atur titik awal perjalananmu.</h2><p>Pengaturan profil dan saldo awal.</p></div><article class="panel"><h3>Profil & saldo awal</h3><p>Nama tampilan: Bayu (contoh)</p><p>Saldo awal contoh: Rp5.000.000</p><div class="previewnote"><b>Preview antarmuka</b>Pengaturan akun dan saldo awal tersimpan dalam database pada aplikasi utama.</div></article></section>
 <footer class="footer"><span>RuangArus · Catat dengan sadar, rencanakan dengan tenang.</span><span>DEMO · DATA FIKTIF · BUKAN DATA KEUANGAN ASLI</span></footer>
 </main></div>
-<script src="assets/app.js?v=6" defer></script>
+<script src="assets/app.js?v=7" defer></script>
 </body></html>
