@@ -116,7 +116,7 @@ $outArea = $outLine . ' L 705 202 L 55 202 Z';
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f9f6ef">
 <title><?=e($pageTitles[$page])?> · RuangArus</title><link rel="icon" href="assets/ruangarus-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/app.css?v=2">
 </head>
 <body>
 <div class="app">
@@ -286,4 +286,5 @@ $outArea = $outLine . ' L 705 202 L 55 202 Z';
   <footer class="footer"><span>RuangArus · Catat dengan sadar, rencanakan dengan tenang.</span><span>Zona waktu Asia/Jakarta</span></footer>
 </main>
 </div>
+<script src="assets/app.js?v=2" defer></script>
 </body></html>
