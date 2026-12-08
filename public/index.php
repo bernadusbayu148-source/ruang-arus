@@ -129,6 +129,7 @@ $outArea = $outLine . ' L 705 202 L 55 202 Z';
     <a class="<?= $page==='installments'?'active':'' ?>" href="index.php?page=installments"><span>▦</span>Cicilan</a>
     <a class="<?= $page==='savings'?'active':'' ?>" href="index.php?page=savings"><span>◎</span>Tabungan</a>
     <a class="<?= $page==='journal'?'active':'' ?>" href="index.php?page=journal"><span>▤</span>Jurnal harian</a>
+    <a class="mobile-only <?= $page==='settings'?'active':'' ?>" href="index.php?page=settings"><span>⚙</span>Pengaturan</a>
   </nav>
   <div class="side-bottom">
     <p class="nav-caption">AKUN</p>
