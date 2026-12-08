@@ -13,7 +13,7 @@ a{color:inherit;text-decoration:none}
 .brand b{display:block;font:700 18px/1.05 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.7px;color:#fff}
 .brand small{display:block;color:#bdb9d1;font-size:9px;letter-spacing:1.5px;margin-top:4px;font-weight:700}
 .caption{margin:0 0 12px 10px;color:#a29eaf;font-size:9px;font-weight:800;letter-spacing:1.5px}
-.nav{display:grid;gap:6px}
+.nav{display:grid;gap:6px}.mobile-only{display:none}
 .nav button,.bottom button{border:0;background:transparent;text-align:left;display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:#d3d0df;font-weight:650;transition:transform .2s,background .2s}
 .nav button span,.bottom button span{width:20px;text-align:center;font-size:17px}
 .nav button:hover,.bottom button:hover{background:#28263b;transform:translateX(2px)}
